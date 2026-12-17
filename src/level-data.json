@@ -1,0 +1,87 @@
+{
+  "title": "霓虹断崖",
+  "subtitle": "NEON RIFT",
+  "abyssY": -14,
+  "playerStart": { "x": 0, "y": 0, "z": -2.5 },
+  "themes": {
+    "cyan": { "name": "霓虹青", "hex": "#35f2ff" },
+    "magenta": { "name": "霓虹粉", "hex": "#ff3fd8" },
+    "amber": { "name": "熔金橙", "hex": "#ffb347" },
+    "red": { "name": "警戒红", "hex": "#ff3355" }
+  },
+  "platforms": [
+    {
+      "id": "p0", "name": "新港大厦 · 起点", "kind": "start", "theme": "cyan",
+      "x": 0, "z": 0, "y": 0, "w": 14, "d": 12,
+      "respawn": { "x": 0, "z": -2.5 },
+      "signs": [{ "text": "霓虹断崖", "sub": "NEON RIFT", "color": "cyan" }]
+    },
+    {
+      "id": "p1", "name": "霓虹回廊", "kind": "combat", "theme": "magenta",
+      "x": 0, "z": 16.5, "y": 0.6, "w": 12, "d": 11,
+      "respawn": { "x": 0, "z": 13.4 },
+      "signs": [{ "text": "义体黑市", "sub": "CHROME MARKET", "color": "magenta" }]
+    },
+    {
+      "id": "p2", "name": "镜面广场", "kind": "combat", "theme": "cyan",
+      "x": 4.5, "z": 31.5, "y": 1.8, "w": 10, "d": 11,
+      "respawn": { "x": 4.5, "z": 28.2 },
+      "signs": [{ "text": "镜面广场", "sub": "MIRROR PLAZA", "color": "cyan" }]
+    },
+    {
+      "id": "p3", "name": "断层", "kind": "combat", "theme": "amber",
+      "x": 1.5, "z": 47, "y": 0.4, "w": 14, "d": 11,
+      "respawn": { "x": 1.5, "z": 43.6 },
+      "signs": [{ "text": "断层", "sub": "THE RIFT", "color": "amber" }]
+    },
+    {
+      "id": "p4", "name": "中继站", "kind": "combat", "theme": "magenta",
+      "x": -4.5, "z": 62, "y": 2.0, "w": 9, "d": 11,
+      "respawn": { "x": -4.5, "z": 58.6 },
+      "signs": [{ "text": "中继站", "sub": "RELAY 09", "color": "magenta" }]
+    },
+    {
+      "id": "p5", "name": "天顶 · 主宰竞技场", "kind": "boss", "theme": "red",
+      "x": 0, "z": 80, "y": 3.2, "w": 20, "d": 20,
+      "respawn": { "x": 0, "z": 73.0 },
+      "signs": [
+        { "text": "天顶主宰", "sub": "APEX OVERLORD", "color": "red", "dx": -6.5 },
+        { "text": "禁止通行", "sub": "NO ENTRY", "color": "red", "dx": 6.5 }
+      ]
+    }
+  ],
+  "waves": {
+    "p1": [
+      { "type": "grunt", "dx": -3.2, "dz": 1.0 },
+      { "type": "grunt", "dx": 3.0, "dz": 1.2 },
+      { "type": "grunt", "dx": 0, "dz": 3.4 }
+    ],
+    "p2": [
+      { "type": "grunt", "dx": -2.4, "dz": 0.8 },
+      { "type": "grunt", "dx": 2.4, "dz": 0.2 },
+      { "type": "brute", "dx": 0, "dz": 3.2 }
+    ],
+    "p3": [
+      { "type": "grunt", "dx": -4.2, "dz": 0.4 },
+      { "type": "grunt", "dx": 4.2, "dz": 0.8 },
+      { "type": "grunt", "dx": 1.6, "dz": 3.4 },
+      { "type": "brute", "dx": -0.6, "dz": 2.4 }
+    ],
+    "p4": [
+      { "type": "brute", "dx": -1.8, "dz": 1.2 },
+      { "type": "brute", "dx": 1.9, "dz": 2.2 },
+      { "type": "grunt", "dx": 0, "dz": 3.8 }
+    ],
+    "p5": [
+      { "type": "boss", "dx": 0, "dz": 3.8 }
+    ]
+  },
+  "gates": [
+    { "id": "g_p1", "platform": "p1", "side": "far", "x": 0, "z": 22.0, "y": 0.6, "w": 12, "h": 5.5 },
+    { "id": "g_p2", "platform": "p2", "side": "far", "x": 4.5, "z": 37.0, "y": 1.8, "w": 10, "h": 5.5 },
+    { "id": "g_p3", "platform": "p3", "side": "far", "x": 1.5, "z": 52.5, "y": 0.4, "w": 14, "h": 5.5 },
+    { "id": "g_p4", "platform": "p4", "side": "far", "x": -4.5, "z": 67.5, "y": 2.0, "w": 9, "h": 5.5 },
+    { "id": "g_p5_near", "platform": "p5", "side": "near", "x": 0, "z": 70.0, "y": 3.2, "w": 20, "h": 6.5 },
+    { "id": "g_p5_far", "platform": "p5", "side": "far", "x": 0, "z": 90.0, "y": 3.2, "w": 20, "h": 6.5 }
+  ]
+}

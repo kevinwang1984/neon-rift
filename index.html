@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05060c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050712'/%3E%3Cpath d='M10 48 L24 14 L34 34 L42 22 L54 48' fill='none' stroke='%2335f2ff' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='42' cy='22' r='4' fill='%23ff3fd8'/%3E%3C/svg%3E" />
+    <title>霓虹断崖 NEON RIFT</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" tabindex="0"></canvas>
+      <div id="fx-overlay"></div>
+
+      <div id="ui">
+        <section id="screen-loading" class="screen screen-loading">
+          <div class="loading-grid"></div>
+          <div class="loading-logo">霓虹<span>断崖</span></div>
+          <div class="loading-sub">NEON RIFT</div>
+          <div class="loading-bar"><div id="loading-fill"></div></div>
+          <div id="loading-text" class="loading-text">正在接入天顶网络…</div>
+        </section>
+
+        <section id="screen-title" class="screen screen-title hidden">
+          <div class="title-panel">
+            <div class="title-kicker"><i></i> NOVA CITY // ROOFTOP INCURSION</div>
+            <h1 class="title-main" data-text="霓虹断崖">霓虹断崖</h1>
+            <div class="title-sub">N E O N &nbsp; R I F T</div>
+            <p class="title-desc">
+              雨夜，六座楼顶，五道断崖。<br />
+              执刀而上，斩尽魇卒与铁魈，斩落天顶主宰。
+            </p>
+            <div class="title-actions">
+              <button id="btn-start" class="btn btn-primary" type="button">
+                <span class="btn-label">开始斩击</span><span class="btn-en">START</span>
+              </button>
+            </div>
+            <div class="title-controls">
+              <div class="ctrl"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span></div>
+              <div class="ctrl"><kbd>空格</kbd><span>跳跃 / 空中再按二段跳</span></div>
+              <div class="ctrl"><kbd>Shift</kbd><span>闪身（短暂无敌）</span></div>
+              <div class="ctrl"><kbd>左键</kbd><kbd>J</kbd><span>三连斩 / 空中斩</span></div>
+              <div class="ctrl"><kbd>空中再按 J</kbd><span>坠天斩（砸地范围伤害）</span></div>
+              <div class="ctrl"><kbd>鼠标</kbd><kbd>Q</kbd><kbd>E</kbd><span>转动视角</span></div>
+            </div>
+            <div class="title-foot">
+              <span id="best-record">最佳记录：暂无</span>
+              <span class="title-tip">点击开始后鼠标会被锁定，按 Esc 暂停</span>
+            </div>
+          </div>
+          <div class="title-marquee" aria-hidden="true">
+            <span>ROOFTOP / 01&nbsp;&nbsp;—&nbsp;&nbsp;断崖之上，只有刀光</span>
+          </div>
+        </section>
+
+        <div id="hud" class="hud hidden">
+          <div class="hud-tl">
+            <div class="hud-id">
+              <span class="hud-id-mark">R-07</span>
+              <div>
+                <b>浪人</b>
+                <em>RONIN // 义体编号 07</em>
+              </div>
+            </div>
+            <div class="meter hp-meter">
+              <div class="meter-label"><span>生命</span><span id="hp-text">100 / 100</span></div>
+              <div class="meter-track"><div id="hp-fill" class="meter-fill hp-fill"></div></div>
+            </div>
+            <div class="meter dash-meter">
+              <div class="meter-label"><span>闪身</span><span id="dash-text">就绪</span></div>
+              <div class="meter-track small"><div id="dash-fill" class="meter-fill dash-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="hud-tc">
+            <div class="obj-kicker">当前目标</div>
+            <div id="obj-main" class="obj-main">越过断崖</div>
+            <div id="obj-sub" class="obj-sub">前往天顶 · 0 / 6</div>
+            <div id="zone-pips" class="zone-pips"></div>
+          </div>
+
+          <div class="hud-tr">
+            <button id="btn-mute" class="icon-btn" type="button" title="静音 (M)">♪</button>
+            <div class="hud-stat"><span>用时</span><b id="stat-time">00:00</b></div>
+            <div class="hud-stat"><span>击杀</span><b id="stat-kills">0</b></div>
+          </div>
+
+          <div id="combo-box" class="combo-box hidden">
+            <div class="combo-row"><span class="combo-x">×</span><b id="combo-num">0</b></div>
+            <span class="combo-label">连斩</span>
+            <div class="combo-line"></div>
+          </div>
+
+          <div id="announce" class="announce"></div>
+          <div id="enemy-bars" class="enemy-bars"></div>
+
+          <div id="boss-bar" class="boss-bar hidden">
+            <div class="boss-head">
+              <span class="boss-name">天顶主宰 <em>APEX OVERLORD</em></span>
+              <span id="boss-phase" class="boss-phase">第一阶段</span>
+            </div>
+            <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+          </div>
+
+          <div id="hint-bar" class="hint-bar">
+            WASD 移动<span>·</span>空格 跳跃 / 二段跳<span>·</span>Shift 闪身<span>·</span>左键 / J 连斩<span>·</span>空中再按 J 坠天斩<span>·</span>Q / E 转视角
+          </div>
+
+          <div id="damage-flash" class="damage-flash"></div>
+          <div id="respawn-flash" class="respawn-flash"><span>义体重构中…</span></div>
+          <div id="damage-layer" class="damage-layer"></div>
+        </div>
+
+        <section id="screen-pause" class="screen screen-modal hidden">
+          <div class="modal-card">
+            <div class="modal-kicker">SYSTEM // PAUSED</div>
+            <h2 class="modal-title">战斗暂停</h2>
+            <p class="modal-desc">雨还在下，天顶主宰还在等你。</p>
+            <div class="modal-actions">
+              <button id="btn-resume" class="btn btn-primary" type="button">
+                <span class="btn-label">继续战斗</span><span class="btn-en">RESUME</span>
+              </button>
+              <button id="btn-pause-restart" class="btn btn-ghost" type="button">
+                <span class="btn-label">重新开始</span><span class="btn-en">RESTART</span>
+              </button>
+            </div>
+            <div class="modal-controls">
+              WASD 移动 · 空格 跳跃 / 二段跳 · Shift 闪身 · 左键 / J 连斩 · 空中再按 J 坠天斩 · M 静音
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-defeat" class="screen screen-modal screen-defeat hidden">
+          <div class="modal-card defeat-card">
+            <div class="modal-kicker red">SIGNAL LOST // 信号中断</div>
+            <h2 class="modal-title">义体过载</h2>
+            <p class="modal-desc">你从断崖上坠落，但数据还活着。重新接入，再斩一次。</p>
+            <div id="defeat-stats" class="stats-grid"></div>
+            <div class="modal-actions">
+              <button id="btn-retry" class="btn btn-primary" type="button">
+                <span class="btn-label">重新接入</span><span class="btn-en">RETRY</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-victory" class="screen screen-modal screen-victory hidden">
+          <div class="modal-card victory-card">
+            <div class="modal-kicker magenta">APEX OVERLORD // TERMINATED</div>
+            <h2 class="modal-title">天顶肃清</h2>
+            <p class="modal-desc">刀光划破雨夜，六座楼顶重归寂静。<br />这条断崖，归你了。</p>
+            <div id="victory-stats" class="stats-grid"></div>
+            <div class="modal-actions">
+              <button id="btn-again" class="btn btn-primary" type="button">
+                <span class="btn-label">再次斩击</span><span class="btn-en">AGAIN</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

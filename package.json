@@ -1,0 +1,20 @@
+{
+  "name": "neon-rift",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "霓虹断崖 NEON RIFT - Blender 建模 + Three.js 的赛博朋克楼顶动作游戏",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "vite": "^8.4.4"
+  }
+}
