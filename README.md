@@ -1,5 +1,8 @@
 # 霓虹断崖 NEON RIFT
 
+**我把游戏成品放到了 GitHub 上，地址是：** <https://github.com/kevinwang1984/neon-rift>  
+**作者 GitHub：** [@kevinwang1984](https://github.com/kevinwang1984)
+
 用 **Blender（开源 3D 建模软件）建模 + Three.js（浏览器里的 3D 渲染引擎）** 做的一款赛博朋克楼顶 3D 动作游戏：雨夜，六座摩天楼顶，五道断崖；执刀浪人一路三连斩砍怪、二段跳跨崖、空中「坠天斩」砸地，最终斩杀首领「天顶主宰」。
 
 ![标题页](screenshots/showcase-title.png)
